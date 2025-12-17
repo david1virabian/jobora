@@ -1,0 +1,211 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Fixed dark mode selector to work with html.dark */
+@custom-variant dark (&:is(.dark, .dark *));
+
+:root {
+  /* Clean professional design inspired by Predictr pitch deck */
+  --background: #ffffff; /* Pure white main background */
+  --foreground: #1f2937; /* Dark gray for main text */
+  --card: #f0f4ff; /* Light blue card backgrounds */
+  --card-foreground: #1f2937; /* Dark text on cards */
+  --popover: #ffffff; /* White popover background */
+  --popover-foreground: #1f2937; /* Dark text on popovers */
+  --primary: #007bff; /* Vibrant blue for primary actions */
+  --primary-foreground: #ffffff; /* White text on primary elements */
+  --secondary: #b0c4de; /* Light steel blue for secondary elements */
+  --secondary-foreground: #0056b3; /* Darker blue text on secondary */
+  --muted: #f0f4ff; /* Light blue muted backgrounds */
+  --muted-foreground: #6b7280; /* Gray muted text */
+  --accent: #0056b3; /* Darker blue for accents and interactive elements */
+  --accent-foreground: #ffffff; /* White text on accent elements */
+  --success: #10b981; /* Green for success states */
+  --success-foreground: #ffffff; /* White text on success */
+  --warning: #f59e0b; /* Orange for warnings */
+  --warning-foreground: #ffffff; /* White text on warnings */
+  --destructive: #3b82f6; /* Blue for destructive actions instead of red */
+  --destructive-foreground: #ffffff; /* White text on destructive elements */
+  --border: #d1d5db; /* Light gray borders */
+  --input: #ffffff; /* White input backgrounds */
+  --ring: rgba(0, 123, 255, 0.5); /* Blue focus ring */
+  --chart-1: #007bff; /* Primary chart color - blue */
+  --chart-2: #b0c4de; /* Secondary chart color - light steel blue */
+  --chart-3: #0056b3; /* Accent chart color - dark blue */
+  --chart-4: #f0f4ff; /* Muted chart color - light blue */
+  --chart-5: #6b7280; /* Gray chart color */
+  --radius: 0.5rem; /* Clean corner rounding */
+  --sidebar: #f0f4ff; /* Light blue sidebar background */
+  --sidebar-foreground: #1f2937; /* Dark sidebar text */
+  --sidebar-primary: #007bff; /* Blue sidebar primary */
+  --sidebar-primary-foreground: #ffffff; /* White sidebar primary text */
+  --sidebar-accent: #b0c4de; /* Light steel blue sidebar accent */
+  --sidebar-accent-foreground: #0056b3; /* Dark blue sidebar accent text */
+  --sidebar-border: #d1d5db; /* Light gray sidebar border */
+  --sidebar-ring: rgba(0, 123, 255, 0.5); /* Blue sidebar focus ring */
+
+  /* Adding soft colors for YES/NO ratios */
+  --yes-soft: #3b82f6; /* Changed YES color to blue as requested */
+  --no-soft: #8b5cf6; /* Changed NO color to violet as requested */
+}
+
+/* Updated dark theme selector to work with html.dark */
+:root.dark {
+  /* Dark theme maintaining professional blue aesthetic */
+  --background: #0f172a; /* Dark navy background */
+  --foreground: #f8fafc; /* Light text */
+  --card: #1e293b; /* Dark blue-gray cards */
+  --card-foreground: #f8fafc; /* Light text on cards */
+  --popover: #1e293b; /* Dark popover background */
+  --popover-foreground: #f8fafc; /* Light popover text */
+  --primary: #007bff; /* Vibrant blue primary */
+  --primary-foreground: #ffffff; /* White primary text */
+  --secondary: #475569; /* Dark gray secondary */
+  --secondary-foreground: #b0c4de; /* Light blue secondary text */
+  --muted: #334155; /* Dark muted backgrounds */
+  --muted-foreground: #94a3b8; /* Light gray muted text */
+  --accent: #0056b3; /* Dark blue accent */
+  --accent-foreground: #ffffff; /* White accent text */
+  --success: #10b981; /* Green success */
+  --success-foreground: #ffffff; /* White success text */
+  --warning: #f59e0b; /* Orange warning */
+  --warning-foreground: #ffffff; /* White warning text */
+  --destructive: #93c5fd; /* Much lighter blue for better visibility in dark mode */
+  --destructive-foreground: #1e293b; /* Dark text for better contrast on light blue background */
+  --border: #334155; /* Dark border */
+  --input: #1e293b; /* Dark input background */
+  --ring: rgba(0, 123, 255, 0.5); /* Blue focus ring */
+  --chart-1: #007bff; /* Blue chart color */
+  --chart-2: #b0c4de; /* Light blue chart color */
+  --chart-3: #0056b3; /* Dark blue chart color */
+  --chart-4: #475569; /* Gray chart color */
+  --chart-5: #94a3b8; /* Light gray chart color */
+  --sidebar: #1e293b; /* Dark sidebar */
+  --sidebar-foreground: #f8fafc; /* Light sidebar text */
+  --sidebar-primary: #007bff; /* Blue sidebar primary */
+  --sidebar-primary-foreground: #ffffff; /* White sidebar primary text */
+  --sidebar-accent: #475569; /* Gray sidebar accent */
+  --sidebar-accent-foreground: #b0c4de; /* Light blue sidebar accent text */
+  --sidebar-border: #334155; /* Dark sidebar border */
+  --sidebar-ring: rgba(0, 123, 255, 0.5); /* Blue sidebar focus ring */
+
+  /* Adding soft colors for YES/NO ratios in dark theme */
+  --yes-soft: #60a5fa; /* Changed YES color to light blue for dark mode */
+  --no-soft: #a78bfa; /* Changed NO color to light violet for dark mode */
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-space-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Adding soft YES/NO colors to theme */
+  --color-yes-soft: var(--yes-soft);
+  --color-no-soft: var(--no-soft);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Professional hover and interaction effects */
+@layer utilities {
+  .professional-hover {
+    transition: all 0.2s ease-in-out;
+  }
+
+  .professional-hover:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
+  }
+
+  .professional-focus {
+    transition: all 0.2s ease-in-out;
+  }
+
+  .professional-focus:focus {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .startup-card-hover {
+    transition: all 0.3s ease-in-out;
+  }
+
+  .startup-card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.1);
+  }
+
+  /* Adding ticker scroll animation */
+  .animate-scroll {
+    animation: scroll 60s linear infinite;
+  }
+
+  @keyframes scroll {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* Improved ticker animation for smoother continuous scrolling */
+  .animate-ticker-scroll {
+    animation: ticker-scroll 152s linear infinite;
+  }
+
+  @keyframes ticker-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-33.333%);
+    }
+  }
+}
